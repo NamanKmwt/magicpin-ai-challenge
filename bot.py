@@ -20,8 +20,11 @@ def _load_dotenv(path: Path = Path(__file__).with_name(".env")) -> None:
         line = line.strip()
         if line and not line.startswith("#") and "=" in line:
             key, value = line.split("=", 1)
-            if value.strip() and key.strip() not in os.environ:
-                os.environ[key.strip()] = value.strip()
+            val = value.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+                val = val[1:-1]
+            if val and key.strip() not in os.environ:
+                os.environ[key.strip()] = val
 
 
 _load_dotenv()

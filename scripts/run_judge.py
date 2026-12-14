@@ -44,8 +44,11 @@ def load_dotenv(path: Path) -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, value = line.split("=", 1)
-        if value.strip() and key.strip() not in os.environ:
-            os.environ[key.strip()] = value.strip()
+        val = value.strip()
+        if len(val) >= 2 and val[0] == val[-1] and val[0] in {"'", '"'}:
+            val = val[1:-1]
+        if val and key.strip() not in os.environ:
+            os.environ[key.strip()] = val
 
 
 def install_user_agent() -> None:
